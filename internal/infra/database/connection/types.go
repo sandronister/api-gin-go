@@ -1,6 +1,9 @@
 package connection
 
-import "gorm.io/gorm"
+import (
+	"github.com/jackc/pgx/v5/pgxpool"
+	"gorm.io/gorm"
+)
 
 type IConnection interface {
 	Disconnect() error
@@ -10,4 +13,9 @@ type IConnection interface {
 type IGormConnection interface {
 	IConnection
 	GetConnection() *gorm.DB
+}
+
+type IPgxConnection interface {
+	IConnection
+	GetConnection() *pgxpool.Pool
 }
